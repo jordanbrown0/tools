@@ -14,15 +14,16 @@ case $# in
 *) usage ;;
 esac
 
+host=$(hostname)
 user_repo=$1
 case "$2" in
 */*)
-    dir=$(dirname $2)
     target=$(basename $2)
+    dir=$2.$host
     ;;
 *)
-    dir=$defaultDir
     target=$2
+    dir=$defaultDir/$target.$host
     ;;
 esac
 
@@ -32,10 +33,12 @@ case "$user_repo" in
 *) usage ;;
 esac
 
-git clone "https://github.com/$user_repo" "$dir/$target"
-cd "$dir/$target"
+git clone "https://github.com/$user_repo" "$dir"
+cd "$dir"
 git switch $target || git switch -c $target
 git submodule update --init --recursive
 git remote add upstream "https://github.com/$user_repo"
 git remote set-url origin https://github.com/jordanbrown0/$(basename "$user-repo")
 git config --local --add --bool push.autoSetupRemote true
+
+echo "$dir"

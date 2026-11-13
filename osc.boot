@@ -16,6 +16,8 @@ esac
 
 user_repo=$1
 target=$2
+host=$(hostname)
+dir=$HOME/openscad/$target.$host
 
 case "$user_repo" in
 */*/*) usage ;;
@@ -24,6 +26,8 @@ case "$user_repo" in
 esac
 
 $HOME/bin/osc.clone "$user_repo" "$target"
-cd "$HOME/openscad/$target"
+cd "$HOME/openscad/$target.$host"
 $HOME/bin/osc.cmk b
 $HOME/bin/osc.mk b
+
+echo "$dir"
