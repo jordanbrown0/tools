@@ -38,7 +38,7 @@ cd "$dir"
 git switch $target || git switch -c $target
 git submodule update --init --recursive
 git remote add upstream "https://github.com/$user_repo"
-git remote set-url origin https://github.com/jordanbrown0/$(basename "$user-repo")
+git remote set-url origin https://github.com/jordanbrown0/$(basename "$user_repo")
 git config --local --add --bool push.autoSetupRemote true
 
 echo "$dir"
