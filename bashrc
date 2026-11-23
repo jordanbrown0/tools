@@ -199,3 +199,4 @@ alias po=popd
 #esac
 
 export EDITOR=/usr/bin/vim
+export PS1='\n$ '

@@ -37,4 +37,6 @@ fi
 
 # original $PS1:
 # \[\e]0;\w\a\]\n\[\e[32m\]\u@\h \[\e[35m\]$MSYSTEM\[\e[0m\] \[\e[33m\]\w\[\e[0m\]\n\$
-PS1='\n$ '
+# Ubuntu doesn't seem to have bash_profile as an ancestor of shells in terminal windows,
+# so this is copied in .bashrc.
+export PS1='\n$ '
