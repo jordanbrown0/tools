@@ -192,6 +192,7 @@ alias vi=vim
 alias j=jobs
 alias pu=pushd
 alias po=popd
+alias uls="ls -N --show-control-chars"
 #case $(uname -s) in
 #MINGW*)
 #    alias make=mingw32-make
